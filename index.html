@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIMI — شموع يدوية بلمسة خاصة</title>
+<meta name="description" content="RIMI — شموع يدوية بروائح مختارة وألوان تختارينها بنفسك. شحن لكل المحافظات.">
+<meta name="theme-color" content="#fbf4ea">
+<link rel="icon" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4ea;--card:#fffaf3;--ink:#3b2417;--muted:#8a6f5e;--brown:#7a4a2a;--brown-d:#5e3820;--line:#ecdcc8;--soft:#f3e6d4;--ok:#2f7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.serif{font-family:"El Messiri",serif;font-weight:600}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,244,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.logo b{font-family:"El Messiri";font-size:22px;letter-spacing:2px}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative;background:var(--card)}
+.badge{position:absolute;top:-4px;left:-4px;background:var(--brown);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.badge:empty{display:none}
+.desk-nav{display:none;gap:28px;font-weight:500}
+.desk-nav a.on{color:var(--brown)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;font-weight:700;transition:.2s}
+.btn-p{background:var(--brown);color:#fff}.btn-p:active{background:var(--brown-d)}
+.btn-o{border:1px solid var(--line);background:var(--card)}
+.btn-w{width:100%}
+.btn:disabled{opacity:.5}
+/* hero */
+.hero{padding:22px 0 10px;display:grid;gap:26px}
+.hero-img{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/4.6;max-height:560px;width:100%;box-shadow:0 20px 50px -25px rgba(60,30,10,.5)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img .seal,.seal{position:absolute;bottom:16px;left:16px;width:84px;height:84px;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:500}
+.hero h1{font-size:clamp(36px,9vw,58px);line-height:1.25;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--brown)}
+.hero p{color:var(--muted);font-size:17px;max-width:520px}
+.hero .cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:var(--muted)}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font-size:13px;font-weight:500}
+.perk span{display:block;font-size:22px;margin-bottom:4px}
+/* sections */
+.sec{margin:34px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.sec-h h2{font-size:26px}
+.sec-h a{color:var(--brown);font-weight:700;font-size:15px}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:500;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:1;overflow:hidden;background:var(--soft)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .im img{transform:scale(1.04)}
+.card .bd{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;line-height:1.4;font-family:Tajawal;font-weight:700}
+.price{font-family:"El Messiri";font-weight:700;color:var(--brown)}
+.old{color:var(--muted);text-decoration:line-through;font-size:.8em;margin-inline-start:6px}
+.dots{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.card .add{margin-top:auto;height:40px;border-radius:999px;background:var(--soft);font-weight:700;font-size:14px;color:var(--brown)}
+.social{background:var(--ink);color:#fbf4ea;border-radius:30px;padding:30px 22px;text-align:center}
+.social h2{font-size:28px}
+.social p{opacity:.8;margin:8px auto 20px;max-width:420px}
+.social .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.social a{background:rgba(255,255,255,.08);border-radius:18px;padding:14px;text-align:right}
+.social a b{display:block}
+.social a small{opacity:.7}
+footer{text-align:center;padding:30px 0 10px;color:var(--muted)}
+footer b{font-family:"El Messiri";font-size:24px;color:var(--ink);letter-spacing:2px}
+/* product */
+.back{display:inline-flex;gap:6px;color:var(--muted);margin:16px 0}
+.pd{display:grid;gap:22px}
+.pd-img{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--soft);aspect-ratio:1;position:relative}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-img img.seal{width:58px;height:58px;border-width:3px;top:14px;bottom:auto;left:auto;right:14px}
+.pd .cat{color:var(--muted);font-weight:500}
+.pd h1{font-size:32px;line-height:1.3;margin:4px 0}
+.pd .price{font-size:28px}
+.label{font-weight:700;margin:18px 0 10px}
+.label span{color:var(--muted);font-weight:500}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px 5px 5px;font-size:14px}
+.sw .dot{width:26px;height:26px}
+.sw.on{border-color:var(--brown);box-shadow:0 0 0 2px var(--brown) inset}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);height:50px}
+.qty button{width:46px;height:100%;font-size:20px}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+.buy{display:flex;gap:12px;margin-top:20px}
+.buy .btn{flex:1}
+.meta{margin-top:22px;border-top:1px solid var(--line)}
+.meta div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.meta span{color:var(--muted)}
+.note{background:var(--soft);border-radius:16px;padding:14px;margin-top:18px;font-size:14px;color:var(--brown-d)}
+/* cart / checkout */
+.page-t{font-size:30px;margin:20px 0 4px}
+.sub{color:var(--muted);margin-bottom:18px}
+.ci{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px;margin-bottom:10px}
+.ci img{width:86px;height:86px;border-radius:14px;object-fit:cover}
+.ci .x{flex:1;display:flex;flex-direction:column;gap:4px}
+.ci .r{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.ci .qty{height:36px}.ci .qty button{width:34px;font-size:16px}
+.rm{color:var(--muted);font-size:13px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
+.box h3{font-size:20px;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;padding:6px 0}
+.line.t{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:700;font-size:18px}
+.empty{text-align:center;padding:60px 0}
+.empty div{font-size:54px}
+.f{margin-bottom:14px}
+.f label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.f input,.f select,.f textarea{width:100%;height:50px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink)}
+.f textarea{height:84px;padding:12px 14px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--brown);border-color:transparent}
+.pm{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px;margin-bottom:10px}
+.pm.on{border-color:var(--brown);box-shadow:0 0 0 1px var(--brown) inset}
+.pm .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.pm.on .rad{border:6px solid var(--brown)}
+.handle{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:700;direction:ltr}
+.handle button{color:var(--brown);font-size:14px}
+.err{color:#b3261e;font-size:13px;margin-top:4px}
+.ok-ic{width:84px;height:84px;margin:20px auto;border-radius:50%;background:#e2f2e7;color:var(--ok);display:grid;place-items:center;font-size:40px}
+.steps{counter-reset:s;list-style:none;text-align:right}
+.steps li{counter-increment:s;padding:8px 0 8px 0;display:flex;gap:10px}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:14px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.ord .top{display:flex;justify-content:space-between;align-items:center}
+.st{font-size:13px;background:#fff3d6;color:#8a5a00;padding:2px 10px;border-radius:999px}
+/* bottom nav */
+nav.bn{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,250,243,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav.bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);position:relative}
+nav.bn a.on{color:var(--brown);font-weight:700}
+nav.bn svg{width:24px;height:24px}
+nav.bn .badge{top:-4px;left:calc(50% - 22px)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:40;font-weight:500;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:760px){
+ body{padding-bottom:0}
+ nav.bn{display:none}.desk-nav{display:flex}
+ .hero{grid-template-columns:1fr 1fr;align-items:center;padding:40px 0}
+ .hero-img{order:2}
+ .grid{grid-template-columns:repeat(4,1fr);gap:20px}
+ .pd{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+ .two{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+ .toast{bottom:30px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a href="#/" class="logo"><img src="images/logo.png" alt="RIMI"><b>RIMI</b></a>
+ <div class="desk-nav" id="dnav"><a href="#/">الرئيسية</a><a href="#/shop">المتجر</a><a href="#/orders">طلباتي</a></div>
+ <a href="#/cart" class="icon-btn" aria-label="السلة"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" data-count></span></a>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="bn" id="bnav">
+ <a href="#/" data-r=""><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>الرئيسية</a>
+ <a href="#/shop" data-r="shop"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 9h16l-1-5H5L4 9Zm0 0v11h16V9M9 20v-6h6v6"/></svg>المتجر</a>
+ <a href="#/cart" data-r="cart"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>السلة<span class="badge" data-count></span></a>
+ <a href="#/orders" data-r="orders"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>طلباتي</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+const {settings:S,products:P,categories:C}=window.CATALOG;
+const $=s=>document.querySelector(s);
+const money=n=>`${n.toLocaleString('ar-EG')} ج.م`;
+const catName=id=>(C.find(c=>c.id===id)||{}).name||'';
+const byId=id=>P.find(p=>p.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GOVS=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح','شمال سيناء','جنوب سيناء'];
+
+// ---- state ----
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let cart=load('rimi_cart',[]), orders=load('rimi_orders',[]);
+const save=()=>{localStorage.setItem('rimi_cart',JSON.stringify(cart));localStorage.setItem('rimi_orders',JSON.stringify(orders));updCount()};
+const count=()=>cart.reduce((a,i)=>a+i.qty,0);
+const subtotal=()=>cart.reduce((a,i)=>a+i.qty*(byId(i.id)?.price||0),0);
+const shipping=()=>S.freeOver&&subtotal()>=S.freeOver?0:(S.shipping||0);
+function updCount(){document.querySelectorAll('[data-count]').forEach(b=>b.textContent=count()||'')}
+function addToCart(id,color,qty=1){
+  const p=byId(id);color=color??(p.colors[0]?.name||'');
+  const ex=cart.find(i=>i.id===id&&i.color===color);
+  ex?ex.qty+=qty:cart.push({id,color,qty});save();toast('اتضافت للسلة ✓');
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+
+// ---- views ----
+const card=p=>`<div class="card"><a href="#/p/${p.id}" class="im"><img loading="lazy" src="${p.image}" alt="${esc(p.name)}"></a>
+ <div class="bd"><a href="#/p/${p.id}"><h3>${esc(p.name)}</h3></a>
+ <div class="price">${money(p.price)}${p.oldPrice?`<span class="old">${money(p.oldPrice)}</span>`:''}</div>
+ ${p.colors.length?`<div class="dots">${p.colors.slice(0,4).map(c=>`<i class="dot" style="background:${c.hex}"></i>`).join('')}${p.colors.length>4?`+${p.colors.length-4}`:''}</div>`:''}
+ <button class="add" onclick="addToCart('${p.id}')">أضيفي إلى السلة</button></div></div>`;
+
+function home(){
+  const hero=byId('item-x4z9')||P[0], feat=(P.filter(p=>p.featured).length?P.filter(p=>p.featured):P).slice(0,4);
+  return `<section class="hero">
+   <div class="hero-img"><img src="${hero.image}" alt=""><img class="seal" src="images/logo.png" alt=""></div>
+   <div><span class="pill">🕯️ ${esc(S.announcement)}</span>
+    <h1>شموع تُشعل <em>الحكايات</em></h1>
+    <p>${S.brand} — شموع بروائح مختارة، بثلاثة أحجام وألوان تختارينها بنفسك. من قلب الطبيعة إلى ركنك الهادئ.</p>
+    <div class="cta"><a class="btn btn-p" href="#/shop">تسوّقي الآن</a><a class="btn btn-o" href="#/shop">اكتشفي المميّز</a></div>
+    <small>تبدأ الأسعار من ${money(Math.min(...P.map(p=>p.price)))} · شحن لكل المحافظات</small></div></section>
+  <div class="perks"><div class="perk"><span>🚚</span>توصيل من أسبوع إلى ١٠ أيام</div><div class="perk"><span>✅</span>دفع مؤكَّد بمراجعة</div><div class="perk"><span>🎁</span>تغليف حسب الطلب</div></div>
+  <section class="sec"><div class="sec-h"><h2>تصفّحي المجموعات</h2></div>
+   <div class="cats"><a class="chip on" href="#/shop">الكل</a>${C.map(c=>`<a class="chip" href="#/shop/${c.id}">${c.name}</a>`).join('')}</div></section>
+  <section class="sec"><div class="sec-h"><div><small style="color:var(--muted)">الأكثر طلبًا</small><h2>قطع تُهدى ولا تُنسى</h2></div><a href="#/shop">كل المنتجات ←</a></div>
+   <div class="grid">${feat.map(card).join('')}</div></section>
+  ${socialBlock()}`;
+}
+const socialBlock=()=>`<section class="sec social"><h2>انضمي إلى عائلتنا</h2>
+ <p>تابعينا على فيسبوك وإنستجرام لتشوفي كل جديد من الشموع، وتشاركي صور شمعتك معنا.</p>
+ <div class="row"><a href="${S.facebook}" target="_blank" rel="noopener"><b>فيسبوك</b><small>صفحة RIMI</small></a><a href="${S.instagram}" target="_blank" rel="noopener"><b>إنستجرام</b><small>صور وجديد الشموع</small></a></div></section>
+ <footer><b>RIMI</b><p>${esc(S.tagline)}</p></footer>`;
+
+let sort='feat';
+function shop(cat){
+  let list=P.filter(p=>!cat||p.category===cat);
+  if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);
+  if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);
+  if(sort==='feat')list=[...list].sort((a,b)=>b.featured-a.featured);
+  return `<h1 class="page-t">متجر الشموع</h1><p class="sub">${list.length} قطعة متاحة</p>
+  <div class="cats" style="margin-bottom:10px">${[['feat','المميّز أولًا'],['low','الأقل سعرًا'],['high','الأعلى سعرًا']].map(([k,t])=>`<button class="chip ${sort===k?'on':''}" onclick="sort='${k}';render()">${t}</button>`).join('')}</div>
+  <div class="cats" style="margin-bottom:18px"><a class="chip ${!cat?'on':''}" href="#/shop">كل الشموع</a>${C.map(c=>`<a class="chip ${cat===c.id?'on':''}" href="#/shop/${c.id}">${c.name}</a>`).join('')}</div>
+  <div class="grid">${list.map(card).join('')}</div><div style="height:30px"></div>`;
+}
+
+let sel={color:null,qty:1};
+function product(id){
+  const p=byId(id);if(!p)return `<div class="empty"><div>🕯️</div><p>المنتج غير موجود</p><a class="btn btn-p" href="#/shop">للمتجر</a></div>`;
+  if(sel.id!==id)sel={id,color:p.colors[0]?.name||'',qty:1};
+  return `<a class="back" href="javascript:history.back()">→ رجوع</a>
+  <div class="pd"><div><div class="pd-img"><img src="${p.image}" alt="${esc(p.name)}"><img class="seal" src="images/logo.png" alt=""></div>
+   <small style="color:var(--muted)">تصوير استوديو RIMI</small></div>
+  <div><div class="cat">${catName(p.category)}</div><h1>${esc(p.name)}</h1>
+   <div class="price">${money(p.price)}${p.oldPrice?`<span class="old">${money(p.oldPrice)}</span>`:''}</div>
+   ${p.description?`<p style="margin-top:10px;color:var(--muted)">${esc(p.description)}</p>`:''}
+   ${p.colors.length?`<div class="label">اختاري اللون: <span>${esc(sel.color)}</span></div>
+   <div class="swatches">${p.colors.map((c,i)=>`<button class="sw ${sel.color===c.name?'on':''}" onclick="sel.color=${esc(JSON.stringify(c.name))};render()"><i class="dot" style="background:${c.hex}"></i>${esc(c.name)}</button>`).join('')}</div>`:''}
+   <div class="buy"><div class="qty"><button onclick="sel.qty++;render()">+</button><span>${sel.qty}</span><button onclick="sel.qty=Math.max(1,sel.qty-1);render()">−</button></div>
+    <button class="btn btn-p" onclick="addToCart('${p.id}',sel.color,sel.qty)">أضيفي إلى السلة</button></div>
+   <div class="meta"><div><span>الرائحة</span>${esc(p.scent||'بدون رائحة')}</div><div><span>المجموعة</span>${catName(p.category)}</div></div>
+   <div class="note">يُجهَّز الطلب بعد تأكيد الدفع، ويصلك خلال أسبوع إلى ١٠ أيام. التغليف حسب الطلب.</div>
+   <a class="btn btn-o btn-w" style="margin-top:14px" href="#/cart">عرض السلة</a></div></div><div style="height:30px"></div>`;
+}
+
+function summary(){return `<div class="line"><span>الإجمالي الفرعي</span><span>${money(subtotal())}</span></div>
+ <div class="line"><span>الشحن</span><span>${money(shipping())}</span></div>
+ <div class="line t"><span>الإجمالي</span><span class="price">${money(subtotal()+shipping())}</span></div>`}
+
+function cartView(){
+  if(!cart.length)return `<div class="empty"><div>🛒</div><h2 class="page-t">السلة فاضية</h2><p class="sub">اختاري شمعتك المفضّلة وارجعي هنا</p><a class="btn btn-p" href="#/shop">تسوّقي الآن</a></div>`;
+  return `<h1 class="page-t">سلة التسوق</h1><p class="sub">${count()} قطعة · <a href="#/shop" style="color:var(--brown);font-weight:700">+ أضيفي المزيد</a></p>
+  <div class="two"><div>${cart.map((i,k)=>{const p=byId(i.id);if(!p)return'';return `<div class="ci"><img src="${p.image}" alt="">
+   <div class="x"><b>${esc(p.name)}</b>${i.color?`<small style="color:var(--muted)">${esc(i.color)}</small>`:''}
+   <div class="r"><div class="qty"><button onclick="cart[${k}].qty++;save();render()">+</button><span>${i.qty}</span><button onclick="cart[${k}].qty>1?cart[${k}].qty--:cart.splice(${k},1);save();render()">−</button></div>
+   <span class="price">${money(p.price*i.qty)}</span></div>
+   <button class="rm" style="align-self:flex-start" onclick="cart.splice(${k},1);save();render()">حذف</button></div></div>`}).join('')}</div>
+  <div class="box"><h3>ملخّص الطلب</h3>${summary()}
+   <a class="btn btn-p btn-w" style="margin-top:14px" href="#/checkout">إتمام الطلب</a>
+   <p style="font-size:13px;color:var(--muted);margin-top:10px">الدفع بتحويل إنستاباي أو محفظة إلكترونية، ثم ترسلين صورة التحويل للتأكيد.</p></div></div>`;
+}
+
+let cust=load('rimi_customer',{name:'',phone:'',gov:'',address:'',notes:'',pay:S.payMethods[0]?.id});
+function checkout(){
+  if(!cart.length){location.hash='#/cart';return''}
+  const f=(k,l,t='text',ph='')=>`<div class="f"><label>${l}</label><input type="${t}" value="${esc(cust[k]||'')}" placeholder="${ph}" oninput="cust.${k}=this.value" ${t==='tel'?'dir="ltr" inputmode="tel"':''}></div>`;
+  return `<a class="back" href="#/cart">→ رجوع للسلة</a><h1 class="page-t" style="margin-top:0">إتمام الطلب</h1><p class="sub">املي بياناتك واختاري طريقة الدفع</p>
+  <div class="two"><div><div class="box"><h3>بيانات التوصيل</h3>
+   ${f('name','الاسم بالكامل')}${f('phone','رقم الموبايل','tel','01xxxxxxxxx')}
+   <div class="f"><label>المحافظة</label><select onchange="cust.gov=this.value"><option value="">اختاري المحافظة</option>${GOVS.map(g=>`<option ${cust.gov===g?'selected':''}>${g}</option>`).join('')}</select></div>
+   ${f('address','العنوان بالتفصيل','text','المنطقة، الشارع، رقم العمارة')}
+   <div class="f"><label>ملاحظات (اختياري)</label><textarea oninput="cust.notes=this.value" placeholder="مثلاً: تغليف هدية">${esc(cust.notes||'')}</textarea></div></div>
+   <div class="box"><h3>طريقة الدفع</h3>${S.payMethods.map(m=>`<div><button class="pm ${cust.pay===m.id?'on':''}" style="width:100%" onclick="cust.pay='${m.id}';render()"><i class="rad"></i><b>${m.label}</b></button>
+    ${cust.pay===m.id?`<div style="margin:-4px 0 12px"><small style="color:var(--muted)">${esc(m.hint)}</small><div class="handle"><span>${m.handle}</span><button onclick="copy('${m.handle}')">نسخ</button></div></div>`:''}</div>`).join('')}</div></div>
+  <div class="box"><h3>ملخّص الطلب</h3>${cart.map(i=>{const p=byId(i.id);return `<div class="line" style="font-size:14px"><span>${esc(p.name)}${i.color?` (${esc(i.color)})`:''} × ${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`}).join('')}
+   <div style="border-top:1px solid var(--line);margin:8px 0"></div>${summary()}
+   <div id="ferr" class="err"></div>
+   <button class="btn btn-p btn-w" style="margin-top:14px;background:#1f8f4e" onclick="placeOrder()">تأكيد الطلب عبر واتساب</button>
+   <p style="font-size:13px;color:var(--muted);margin-top:10px">هيتفتح واتساب برسالة فيها تفاصيل طلبك — ابعتيها وابعتي معاها صورة التحويل.</p></div></div>`;
+}
+function copy(t){navigator.clipboard?.writeText(t).then(()=>toast('اتنسخ ✓'),()=>toast(t))}
+function placeOrder(){
+  const e=$('#ferr');
+  if(!cust.name.trim())return e.textContent='من فضلك اكتبي الاسم';
+  if(!/^01[0-9]{9}$/.test(cust.phone.replace(/\s/g,'')))return e.textContent='رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01';
+  if(!cust.gov)return e.textContent='من فضلك اختاري المحافظة';
+  if(!cust.address.trim())return e.textContent='من فضلك اكتبي العنوان';
+  localStorage.setItem('rimi_customer',JSON.stringify(cust));
+  const m=S.payMethods.find(x=>x.id===cust.pay), no='R'+Date.now().toString().slice(-6);
+  const items=cart.map(i=>({...i,name:byId(i.id).name,price:byId(i.id).price}));
+  const total=subtotal()+shipping();
+  const msg=[`طلب جديد من موقع RIMI 🕯️`,`رقم الطلب: ${no}`,``,...items.map(i=>`• ${i.name}${i.color?` — ${i.color}`:''} × ${i.qty} = ${i.price*i.qty} ج.م`),``,
+    `الإجمالي الفرعي: ${subtotal()} ج.م`,`الشحن: ${shipping()} ج.م`,`الإجمالي: ${total} ج.م`,``,
+    `الاسم: ${cust.name}`,`الموبايل: ${cust.phone}`,`المحافظة: ${cust.gov}`,`العنوان: ${cust.address}`,cust.notes?`ملاحظات: ${cust.notes}`:'',
+    `طريقة الدفع: ${m.label} (${m.handle})`,``,`📎 هبعت صورة التحويل هنا`].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+  orders.unshift({no,date:new Date().toISOString(),items,total,pay:m.label});
+  cart=[];save();
+  const wa='20'+S.whatsapp.replace(/^0/,'');
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank');
+  location.hash='#/done/'+no;
+}
+function done(no){const o=orders.find(x=>x.no===no);return `<div class="empty" style="padding-top:20px"><div class="ok-ic">✓</div><h1 class="page-t">شكرًا لطلبك!</h1><p class="sub">رقم الطلب: <b>${no}</b> · الإجمالي ${o?money(o.total):''}</p>
+ <div class="box" style="text-align:right;max-width:480px;margin:0 auto"><h3>الخطوات الجاية</h3><ol class="steps">
+ <li>حوّلي المبلغ على ${o?o.pay:'إنستاباي أو المحفظة'}.</li><li>ابعتي رسالة الطلب وصورة التحويل على واتساب.</li><li>هنأكد الطلب ونبدأ نجهّزه — يوصلك خلال أسبوع إلى ١٠ أيام.</li></ol>
+ <a class="btn btn-p btn-w" style="margin-top:12px;background:#1f8f4e" href="https://wa.me/20${S.whatsapp.replace(/^0/,'')}" target="_blank">فتح واتساب</a></div>
+ <a class="btn btn-o" style="margin-top:16px" href="#/shop">كمّلي تسوّق</a></div>`}
+function ordersView(){
+  if(!orders.length)return `<div class="empty"><div>📦</div><h2 class="page-t">لسه مفيش طلبات</h2><p class="sub">طلباتك هتظهر هنا بعد ما تطلبي</p><a class="btn btn-p" href="#/shop">تسوّقي الآن</a></div>`;
+  return `<h1 class="page-t">طلباتي</h1><p class="sub">الطلبات اللي اتعملت من الجهاز ده</p>${orders.map(o=>`<div class="ord"><div class="top"><b>طلب ${o.no}</b><span class="st">في انتظار تأكيد الدفع</span></div>
+  <small style="color:var(--muted)">${new Date(o.date).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})} · ${o.pay}</small>
+  <div style="margin:8px 0">${o.items.map(i=>`<div class="line" style="font-size:14px;padding:2px 0"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('')}</div>
+  <div class="line t" style="font-size:16px"><span>الإجمالي</span><span class="price">${money(o.total)}</span></div></div>`).join('')}`;
+}
+
+// ---- router ----
+function render(){
+  const [,r='',a]=location.hash.split('/');
+  const views={'':home,shop:()=>shop(a),p:()=>product(a),cart:cartView,checkout,done:()=>done(a),orders:ordersView};
+  const y=scrollY;$('#app').innerHTML=(views[r]||home)();
+  const nr=r==='p'?'shop':r==='checkout'||r==='done'?'cart':r;
+  document.querySelectorAll('#bnav a').forEach(l=>l.classList.toggle('on',l.dataset.r===nr));
+  document.querySelectorAll('#dnav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#/'+nr));
+  if(render._h===location.hash)scrollTo(0,y);else scrollTo(0,0);render._h=location.hash;
+}
+addEventListener('hashchange',render);updCount();render();
+</script>
+</body>
+</html>
